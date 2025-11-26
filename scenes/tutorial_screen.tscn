@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://7g8rierpqv3s"]
+
+[ext_resource type="Script" uid="uid://c5jiw7ukrne6r" path="res://scripts/TutorialScreen.gd" id="1_owd46"]
+[ext_resource type="Texture2D" uid="uid://cw4mraos6hdei" path="res://assets/sprites/background/tutorial_background.webp" id="2_5im2b"]
+[ext_resource type="Texture2D" uid="uid://b14u6jcj8mtwo" path="res://assets/sprites/player/dodgeleft/dl1.PNG" id="3_3oerv"]
+[ext_resource type="Texture2D" uid="uid://clbey1faemr56" path="res://assets/sprites/player/punchleft/f1b.PNG" id="3_5im2b"]
+[ext_resource type="Texture2D" uid="uid://dwtvkac46yc0o" path="res://assets/sprites/player/punchleft/f2b.PNG" id="4_8ucgo"]
+[ext_resource type="Texture2D" uid="uid://dfynel6qvb03n" path="res://assets/sprites/player/dodgeleft/dl2.PNG" id="4_qjpvs"]
+[ext_resource type="Texture2D" uid="uid://bj6f0w5uqm2nx" path="res://assets/sprites/player/punchleft/f3b.PNG" id="5_6qs70"]
+[ext_resource type="Texture2D" uid="uid://bwrd440uf1gt1" path="res://assets/sprites/player/dodgeleft/dl3a.PNG" id="5_yop0t"]
+[ext_resource type="Texture2D" uid="uid://h8lrqdhvx17j" path="res://assets/sprites/player/punchleft/f4b.PNG" id="6_8uneh"]
+[ext_resource type="Texture2D" uid="uid://dgujogukqs7wb" path="res://assets/sprites/player/dodgeleft/dl5.PNG" id="6_m1hlb"]
+[ext_resource type="Texture2D" uid="uid://b8u4k6jkcjm1v" path="res://assets/sprites/player/punchleft/f5b.PNG" id="7_e8mxa"]
+[ext_resource type="Texture2D" uid="uid://c7muavfs2sliv" path="res://assets/sprites/player/dodgeleft/dl4.PNG" id="7_h6v0s"]
+[ext_resource type="AudioStream" uid="uid://dp5w7d12gikae" path="res://assets/audio/06. Training - Intro.mp3" id="8_8ucgo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8uneh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3oerv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qjpvs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yop0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_m1hlb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_h6v0s")
+}],
+"loop": false,
+"name": &"dodge_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5im2b")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5im2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8ucgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6qs70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8uneh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_e8mxa")
+}],
+"loop": false,
+"name": &"punch_left",
+"speed": 5.0
+}]
+
+[node name="Tutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_owd46")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("2_5im2b")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(909, 401)
+scale = Vector2(0.798901, 0.861328)
+sprite_frames = SubResource("SpriteFrames_8uneh")
+animation = &"idle"
+
+[node name="tutor" type="Label" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 553.0
+offset_right = 538.0
+offset_bottom = 602.0
+theme_override_font_sizes/font_size = 20
+text = "tutorial
+"
+
+[node name="TutorialMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_8ucgo")
+parameters/looping = true
+
+[connection signal="animation_finished" from="PlayerSprite" to="." method="_on_player_sprite_animation_finished"]

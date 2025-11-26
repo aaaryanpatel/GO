@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2qrdclm477h2"]
+
+[ext_resource type="Texture2D" uid="uid://cs3y8ho8dx5vp" path="res://assets/sprites/background/intro_background.jpg" id="1_knwjy"]
+[ext_resource type="Script" uid="uid://wrf7ey8l2ii2" path="res://scripts/IntroScreen.gd" id="1_q1oon"]
+[ext_resource type="Texture2D" uid="uid://uouvrea5iiq6" path="res://assets/sprites/buttons/start_button20.jpg" id="2_m3gk3"]
+[ext_resource type="AudioStream" uid="uid://dkk11kxndtwbk" path="res://assets/audio/41. Von Kaiser - Intro.mp3" id="4_hukxe"]
+[ext_resource type="AudioStream" uid="uid://dayu4w8s1oped" path="res://assets/audio/button-305770.mp3" id="5_g5fjw"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_q1oon")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 1111.0
+offset_bottom = 558.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_knwjy")
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 517.0
+offset_top = 507.0
+offset_right = 699.0
+offset_bottom = 578.0
+icon = ExtResource("2_m3gk3")
+
+[node name="IntroMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_hukxe")
+parameters/looping = true
+
+[node name="ButtonClickPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_g5fjw")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 693.0
+offset_top = 133.0
+offset_right = 1104.0
+offset_bottom = 460.0
+
+[node name="ScrollWrapper" type="Control" parent="ScrollContainer"]
+layout_mode = 2
+
+[node name="IntroTexts" type="Label" parent="ScrollContainer/ScrollWrapper"]
+layout_mode = 2
+offset_right = 370.0
+offset_bottom = 312.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Welcome to the amazing battles between the BIS instructors over the best spot in a newly designed office. The player challenges the boss in a climactic boxing match to earn the best office spot. "
+autowrap_mode = 2
+
+[connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]

@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://dafat5o5qvd6i"]
+
+[ext_resource type="Texture2D" uid="uid://cnl7e0cxkrvdy" path="res://assets/sprites/background/main_menu_background.webp" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://dg46omkswtc27" path="res://scripts/main_menu.gd" id="1_oa1go"]
+[ext_resource type="Texture2D" uid="uid://dojq6r4g27ydw" path="res://assets/sprites/buttons/tutorial_button20.jpg" id="2_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://bx5hd1j3kbwg2" path="res://assets/sprites/buttons/play_button20.jpg" id="3_oa1go"]
+[ext_resource type="Texture2D" uid="uid://blmpxd7ij1lk0" path="res://assets/sprites/buttons/credits_button20.jpg" id="4_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://cgfo87ddp7pgy" path="res://assets/sprites/buttons/exit_button20.jpg" id="5_jk1qb"]
+[ext_resource type="AudioStream" uid="uid://c1s335ejbxtux" path="res://assets/audio/02. Profile Select.mp3" id="6_5dd4i"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 41.0
+offset_bottom = 40.0
+script = ExtResource("1_oa1go")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -43.0
+offset_top = -31.0
+offset_right = 1197.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l6cm7")
+
+[node name="MainMenuMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_5dd4i")
+parameters/looping = true
+
+[node name="ButtonClickSound" type="AudioStreamPlayer2D" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 100.0
+offset_right = 782.0
+offset_bottom = 545.0
+theme_override_constants/separation = 50
+
+[node name="TutorialButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+icon = ExtResource("2_rtw2f")
+
+[node name="GamePlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+icon = ExtResource("3_oa1go")
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+icon = ExtResource("4_tbmy8")
+
+[node name="ExitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+icon = ExtResource("5_jk1qb")
+
+[connection signal="pressed" from="VBoxContainer/TutorialButton" to="." method="_on_tutorial_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/GamePlayButton" to="." method="_on_gameplay_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

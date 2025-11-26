@@ -1,0 +1,197 @@
+[gd_scene load_steps=24 format=3 uid="uid://d1u0blo1iaoru"]
+
+[ext_resource type="Texture2D" uid="uid://c6838c0g10iqx" path="res://assets/sprites/background/game_play_background.webp" id="1_bd7gg"]
+[ext_resource type="Script" uid="uid://m8maq37mhiq4" path="res://scripts/GameplayScreen.gd" id="1_gej26"]
+[ext_resource type="AudioStream" uid="uid://d1mf63og4ddgb" path="res://assets/audio/42. Von Kaiser - Fight.mp3" id="2_nl8x0"]
+[ext_resource type="Script" uid="uid://dsdbsxlg5kqls" path="res://scenes/player.gd" id="4_157wf"]
+[ext_resource type="Texture2D" uid="uid://boime3552vgfg" path="res://assets/sprites/player/sprites.png" id="4_skn3q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcs8y"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(134, 0, 28, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itntn"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(51, 84, 19, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25g3s"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(73, 81, 30, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aagjl"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(193, 81, 30, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_157wf"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(100, 0, 25, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iniog"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(101, 0, 29, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gaaa"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(130, 0, 29, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjr5t"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(72, 0, 29, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j70vx"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(218, 0, 28, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iverm"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(190, 0, 28, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qu4b3"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(162, 0, 28, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ocsb"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(124, 0, 34, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6demn"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(342, 0, 32, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfdku"]
+atlas = ExtResource("4_skn3q")
+region = Rect2(373, 0, 27, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_25g3s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcs8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itntn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25g3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aagjl")
+}],
+"loop": false,
+"name": &"dodge_R",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_157wf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iniog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gaaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjr5t")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j70vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iverm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qu4b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcs8y")
+}],
+"loop": false,
+"name": &"punch_L",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ocsb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6demn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfdku")
+}],
+"loop": false,
+"name": &"punch_R",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aagjl"]
+radius = 7.28011
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gnb8g"]
+radius = 6.08276
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_157wf"]
+size = Vector2(39.5, 19)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_gej26")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_top = -47.0
+offset_right = 1173.0
+offset_bottom = 633.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bd7gg")
+
+[node name="GamePlayMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_nl8x0")
+
+[node name="Player" type="Node2D" parent="."]
+script = ExtResource("4_157wf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(486, 510)
+scale = Vector2(4.13, 3.02198)
+sprite_frames = SubResource("SpriteFrames_25g3s")
+animation = &"dodge_R"
+
+[node name="HitboxL" type="Area2D" parent="Player"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/HitboxL"]
+position = Vector2(503, 492)
+shape = SubResource("CircleShape2D_aagjl")
+
+[node name="HitboxR" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/HitboxR"]
+position = Vector2(437, 490)
+shape = SubResource("CircleShape2D_gnb8g")
+
+[node name="HitboxTimer" type="Timer" parent="Player"]
+wait_time = 0.12
+one_shot = true
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+position = Vector2(332, 348)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+light_mask = 2
+position = Vector2(146, 116)
+shape = SubResource("RectangleShape2D_157wf")
